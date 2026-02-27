@@ -1,9 +1,9 @@
 <?php
 session_start(); // Permet de garder l'utilisateur connecté
-require 'Config.php';
+require '../LabGenius/Connexion.php'; // Connexion à la base de données
 
 // --- LOGIQUE INSCRIPTION ---
-if (isset($_POST['inscription'])) {
+if (isset($_POST[''])) {
     $pseudo = htmlspecialchars($_POST['pseudo']);
     $email = htmlspecialchars($_POST['email']);
     // On hache le mot de passe pour la sécurité
@@ -13,7 +13,7 @@ if (isset($_POST['inscription'])) {
     $insert->execute([$pseudo, $email, $password]);
 
     $_SESSION['user'] = $pseudo; // On crée la session
-    header('Location: Accueil.php'); // Redirection
+    header('Location: Index.php'); // Redirection
 }
 
 // --- LOGIQUE CONNEXION ---
